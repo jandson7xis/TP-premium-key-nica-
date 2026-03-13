@@ -1,0 +1,294 @@
+-- CRAZY TP ⚡ PREMIUM
+-- by @jandsoncrazy
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = game.CoreGui
+gui.Name = "CrazyPremium"
+
+-- SOM
+local function sound(p)
+local s = Instance.new("Sound",p)
+s.SoundId = "rbxassetid://6026984224"
+s.Volume = 2
+s:Play()
+Debris:AddItem(s,2)
+end
+
+-- NOTIFICAÇÃO
+local function notify(txt)
+
+local frame = Instance.new("Frame",gui)
+frame.Size = UDim2.new(0,230,0,35)
+frame.Position = UDim2.new(0.5,-115,1,0)
+frame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+frame.BackgroundTransparency = 0.1
+
+Instance.new("UICorner",frame)
+
+local text = Instance.new("TextLabel",frame)
+text.Size = UDim2.new(1,0,1,0)
+text.BackgroundTransparency = 1
+text.Font = Enum.Font.GothamBold
+text.TextScaled = true
+text.TextColor3 = Color3.new(1,1,1)
+text.Text = txt
+
+TweenService:Create(frame,TweenInfo.new(0.3),{
+Position = UDim2.new(0.5,-115,0.85,0)
+}):Play()
+
+task.wait(2)
+frame:Destroy()
+
+end
+
+-- PARTICULAS NEON
+local particles = Instance.new("Frame",gui)
+particles.Size = UDim2.new(1,0,1,0)
+particles.BackgroundTransparency = 1
+
+task.spawn(function()
+
+while true do
+
+local dot = Instance.new("Frame",particles)
+dot.Size = UDim2.new(0,4,0,4)
+dot.Position = UDim2.new(math.random(),0,1,0)
+dot.BackgroundColor3 = Color3.fromHSV(math.random(),1,1)
+dot.BorderSizePixel = 0
+
+TweenService:Create(dot,TweenInfo.new(4),{
+Position = UDim2.new(math.random(),0,-0.1,0)
+}):Play()
+
+Debris:AddItem(dot,4)
+
+task.wait(0.2)
+
+end
+
+end)
+
+-- ESP CORPO TODO
+local function createESP(plr)
+
+local function apply(char)
+
+if char:FindFirstChild("CrazyESP") then return end
+
+local highlight = Instance.new("Highlight")
+highlight.Name = "CrazyESP"
+highlight.Parent = char
+highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+highlight.FillTransparency = 0.3
+highlight.OutlineTransparency = 0
+
+local bill = Instance.new("BillboardGui")
+bill.Parent = char
+bill.Size = UDim2.new(0,100,0,25)
+bill.StudsOffset = Vector3.new(0,3,0)
+bill.AlwaysOnTop = true
+
+local txt = Instance.new("TextLabel")
+txt.Parent = bill
+txt.Size = UDim2.new(1,0,1,0)
+txt.BackgroundTransparency = 1
+txt.TextScaled = true
+txt.Font = Enum.Font.GothamBold
+
+if plr == player then
+
+highlight.FillColor = Color3.fromRGB(255,255,0)
+highlight.OutlineColor = Color3.fromRGB(255,200,0)
+
+txt.Text = "Crazy user⚡️"
+
+task.spawn(function()
+while txt.Parent do
+txt.TextColor3 = Color3.fromHSV(tick()%5/5,1,1)
+task.wait()
+end
+end)
+
+else
+
+highlight.FillColor = Color3.fromRGB(0,170,255)
+highlight.OutlineColor = Color3.fromRGB(0,255,255)
+
+txt.Text = plr.Name
+txt.TextColor3 = Color3.fromRGB(0,200,255)
+
+end
+
+end
+
+if plr.Character then
+apply(plr.Character)
+end
+
+plr.CharacterAdded:Connect(apply)
+
+end
+
+for _,p in pairs(Players:GetPlayers()) do
+createESP(p)
+end
+
+Players.PlayerAdded:Connect(createESP)
+
+-- PAINEL KEY
+local keyFrame = Instance.new("Frame",gui)
+keyFrame.Size = UDim2.new(0,270,0,180)
+keyFrame.Position = UDim2.new(0.5,-135,0.5,-90)
+keyFrame.BackgroundColor3 = Color3.fromRGB(10,10,10)
+keyFrame.Active = true
+keyFrame.Draggable = true
+
+Instance.new("UICorner",keyFrame)
+
+local gradient = Instance.new("UIGradient",keyFrame)
+
+gradient.Color = ColorSequence.new{
+ColorSequenceKeypoint.new(0,Color3.fromRGB(255,0,255)),
+ColorSequenceKeypoint.new(0.3,Color3.fromRGB(0,170,255)),
+ColorSequenceKeypoint.new(0.6,Color3.fromRGB(0,255,170)),
+ColorSequenceKeypoint.new(1,Color3.fromRGB(255,0,255))
+}
+
+gradient.Rotation = 45
+
+task.spawn(function()
+while keyFrame.Parent do
+gradient.Offset += Vector2.new(0.01,0)
+task.wait()
+end
+end)
+
+local title = Instance.new("TextLabel",keyFrame)
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "Crazy Premium 🏆"
+title.Font = Enum.Font.GothamBlack
+title.TextScaled = true
+title.TextColor3 = Color3.new(1,1,1)
+
+local owner = Instance.new("TextLabel",keyFrame)
+owner.Size = UDim2.new(1,0,0,20)
+owner.Position = UDim2.new(0,0,0.25,0)
+owner.BackgroundTransparency = 1
+owner.Text = "@jandsoncrazy"
+owner.TextScaled = true
+owner.TextColor3 = Color3.fromRGB(230,230,230)
+
+local box = Instance.new("TextBox",keyFrame)
+box.Size = UDim2.new(0.8,0,0,30)
+box.Position = UDim2.new(0.1,0,0.5,0)
+box.PlaceholderText = "Enter Key..."
+box.BackgroundColor3 = Color3.fromRGB(20,20,20)
+box.TextColor3 = Color3.new(1,1,1)
+box.TextScaled = true
+Instance.new("UICorner",box)
+
+local getKey = Instance.new("TextButton",keyFrame)
+getKey.Size = UDim2.new(0.35,0,0,30)
+getKey.Position = UDim2.new(0.1,0,0.78,0)
+getKey.Text = "GET KEY"
+getKey.BackgroundColor3 = Color3.fromRGB(0,170,255)
+getKey.TextScaled = true
+Instance.new("UICorner",getKey)
+
+getKey.MouseButton1Click:Connect(function()
+
+sound(getKey)
+setclipboard("https://discord.gg/KgzbsXu64w")
+notify("Discord copiado")
+
+end)
+
+local verify = Instance.new("TextButton",keyFrame)
+verify.Size = UDim2.new(0.35,0,0,30)
+verify.Position = UDim2.new(0.55,0,0.78,0)
+verify.Text = "VALIDAR"
+verify.BackgroundColor3 = Color3.fromRGB(0,255,150)
+verify.TextScaled = true
+Instance.new("UICorner",verify)
+
+-- HUB
+local function createHub()
+
+keyFrame:Destroy()
+
+local hub = Instance.new("Frame",gui)
+hub.Size = UDim2.new(0,180,0,90)
+hub.Position = UDim2.new(0.5,-90,1,0)
+hub.BackgroundColor3 = Color3.fromRGB(10,10,10)
+hub.Active = true
+hub.Draggable = true
+
+Instance.new("UICorner",hub)
+
+TweenService:Create(hub,TweenInfo.new(0.4,Enum.EasingStyle.Back),{
+Position = UDim2.new(0.5,-90,0.7,0)
+}):Play()
+
+local stroke = Instance.new("UIStroke",hub)
+stroke.Thickness = 2
+
+task.spawn(function()
+while hub.Parent do
+stroke.Color = Color3.fromHSV(tick()%5/5,1,1)
+task.wait()
+end
+end)
+
+local title = Instance.new("TextLabel",hub)
+title.Size = UDim2.new(1,0,0,25)
+title.BackgroundTransparency = 1
+title.Text = "Crazy TP⚡"
+title.TextScaled = true
+title.TextColor3 = Color3.new(1,1,1)
+
+local tp = Instance.new("TextButton",hub)
+tp.Size = UDim2.new(0.8,0,0,30)
+tp.Position = UDim2.new(0.1,0,0.45,0)
+tp.Text = "TELEPORT"
+tp.BackgroundColor3 = Color3.fromRGB(0,170,255)
+tp.TextScaled = true
+Instance.new("UICorner",tp)
+
+tp.MouseButton1Click:Connect(function()
+
+sound(tp)
+
+local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+if hrp then
+hrp.CFrame = hrp.CFrame * CFrame.new(0,0,-35)
+notify("Teleport usado")
+end
+
+end)
+
+end
+
+verify.MouseButton1Click:Connect(function()
+
+sound(verify)
+
+if box.Text == "R8PC2026kk" then
+
+notify("Key correta")
+createHub()
+
+else
+
+notify("Key incorreta")
+
+end
+
+end)
